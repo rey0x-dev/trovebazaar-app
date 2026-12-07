@@ -41,8 +41,21 @@ Documento de requerimientos de referencia: "TroveBazaar: alcance del demo" (22 d
 ### Alcance de la tarea asignada
 Desarrollar la **interfaz de Sucursales y de Productos** del panel de admin.
 
+### PR integrados en GitHub (todos fusionados)
+| PR | Título | Fecha |
+|---|---|---|
+| #1 | estructura de proyecto | 7 oct |
+| #2 | feat: configura TanStack Router, Tailwind v4 y alias @ | 13 oct |
+| #3 | Configuracion de TankStack Router, alias @, Shadcn/ui (Radix, Nova) y prueba con botones | 20 oct |
+| #4 | Feat/msw branches schema | 20 oct |
+| #5 | feat: formulario de alta de sucursal con validación y mutación | 26 oct |
+
+Los primeros PR fueron hacia `main` y los siguientes hacia **`development`**, que es la rama de integración actual (**VERIFICAR** cuál PR fue a cuál rama). Ramas existentes: `main` (por defecto), `development`, `uriel-development`, `feat/msw-branches-schema`, `docs/claude-md`.
+
 ### Lo que está hecho y se conserva
-- **PR 1 (integrado):** proyecto base, enrutamiento, Tailwind, shadcn/ui y layout de admin (ver sección 4). **VERIFICAR** con `git log` qué incluye exactamente `main`.
+- Proyecto base, enrutamiento, Tailwind, shadcn/ui y layout de admin (PR #1 a #3; ver sección 4).
+- MSW con datos de sucursales y esquema Zod de `Branch` (PR #4). Es el commit desde el que se decidió reiniciar.
+- **VERIFICAR:** el PR #5 (formulario de alta) se fusionó el 26 de octubre, un día antes de la reunión. Comprueba con `git log` si `development` todavía lo contiene o si se revirtió al reiniciar. Lo que se describe más abajo como "trabajo descartado" puede estar, en parte, ya integrado en `development`.
 
 ### Reinicio decidido por el PM (reunión del 27 de octubre de 2026)
 El equipo decidió **reiniciar el frontend desde el commit** `feat: agrega MSW con datos de sucursales y esquema Zod de Branch`. El primer cambio acordado: **los datos mock deben estar en `branches.tsx`** (la página de Sucursales), en lugar de en handlers de MSW.
@@ -349,7 +362,7 @@ Decisión de contrato tomada en el trabajo descartado: **el frontend usa los mis
 
 ## 8. Siguientes pasos sugeridos
 
-1. Confirmar con `git log --oneline` el estado real del repositorio y si existe la rama de respaldo.
+1. Confirmar con `git log --oneline` el estado real de `development` (¿incluye el PR #5?) y si existe la rama de respaldo.
 2. Aclarar con el PM el **objetivo del reinicio**: ¿que todos puedan correr el frontend **sin backend** (mocks en la página) o conectarlo ya al backend real? De eso dependen los demás cambios.
 3. Aplicar los cambios que se confirmen: `queries.ts` unido, `client.ts` con la conexión, `VITE_API_URL=/api`, y Axios solo si se confirma (con las precauciones de la sección 2).
 4. Recuperar o rehacer, en este orden: tarjetas de sucursales, formulario de alta, archivar y reactivar (con confirmación al archivar), edición y filtros activas/archivadas.
